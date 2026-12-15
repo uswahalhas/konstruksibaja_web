@@ -12,27 +12,33 @@ const PROYEK = [
   { nama: "Pintu Besi", gambar: "/images/proyek-5.jpg" },
 ];
 
+const DEFAULT_AKTIF = 2;
+
 export default function ProyekUnggulan() {
-  const [aktif, setAktif] = useState(2);
+  const [aktif, setAktif] = useState(DEFAULT_AKTIF);
 
   return (
-    <section className="py-16">
+    <section className="pb-16 pt-8">
       <div className="mx-auto max-w-container px-4">
         <div className="relative text-center">
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 -top-8 select-none font-judul text-7xl font-bold text-slate-100 md:text-8xl"
+            className="pointer-events-none absolute inset-x-0 -top-14 select-none font-judul text-7xl font-bold text-[#f4f4f4] md:text-8xl"
+            style={{ WebkitTextStroke: "1.5px #dcdcdc" }}
           >
             Terbaik
           </span>
           <h2 className="relative font-judul text-3xl font-semibold text-teal md:text-[45px]">Proyek Unggulan Kami</h2>
-          <p className="relative mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate-600">
+          <p className="relative mx-auto mt-4 max-w-[540px] text-[15px] leading-relaxed text-slate-600">
             Berbagai proyek konstruksi baja telah kami kerjakan dengan hasil yang berkualitas, kokoh, dan
             terpercaya untuk berbagai sektor industri.
           </p>
         </div>
 
-        <div className="mt-12 flex h-[640px] flex-col gap-1.5 md:h-[480px] md:flex-row">
+        <div
+          className="mt-[104px] flex h-[640px] flex-col gap-1.5 md:h-[560px] md:flex-row"
+          onMouseLeave={() => setAktif(DEFAULT_AKTIF)}
+        >
           {PROYEK.map((p, i) => {
             const isAktif = i === aktif;
             return (
@@ -43,7 +49,7 @@ export default function ProyekUnggulan() {
                 onFocus={() => setAktif(i)}
                 onClick={() => setAktif(i)}
                 className="relative cursor-pointer overflow-hidden bg-slate-300 bg-cover bg-center transition-[flex-grow] duration-500 ease-out"
-                style={{ backgroundImage: `url(${p.gambar})`, flexGrow: isAktif ? 5 : 1, flexBasis: 0 }}
+                style={{ backgroundImage: `url(${p.gambar})`, flexGrow: isAktif ? 3 : 1, flexBasis: 0 }}
                 aria-label={p.nama}
               >
                 <div
