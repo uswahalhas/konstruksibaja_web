@@ -12,7 +12,7 @@ export default function TentangSingkat() {
   return (
     <section id="tentang" className="mx-auto grid max-w-container gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
       <div>
-        <h2 className="text-2xl font-medium leading-snug text-slate-800 md:text-[28px]">
+        <h2 className="text-2xl font-semibold leading-snug text-tentang md:text-[30px]">
           Mitra Konstruksi Baja Profesional untuk Proyek Industri Modern
         </h2>
         <p className="mt-5 leading-relaxed text-slate-500">
@@ -25,7 +25,7 @@ export default function TentangSingkat() {
           {KEUNGGULAN.map(({ icon: Icon, judul, isi }) => (
             <li key={judul}>
               <Icon className="mx-auto text-ink" size={40} strokeWidth={1.5} aria-hidden />
-              <h3 className="mt-4 text-base font-bold text-slate-800">{judul}</h3>
+              <h3 className="mt-4 text-sm font-semibold text-slate-800">{judul}</h3>
               <p className="mt-3 text-xs leading-relaxed text-slate-500">{isi}</p>
             </li>
           ))}

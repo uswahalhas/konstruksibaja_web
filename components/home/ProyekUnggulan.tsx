@@ -21,11 +21,11 @@ export default function ProyekUnggulan() {
         <div className="relative text-center">
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 -top-8 select-none text-7xl font-bold text-slate-100 md:text-8xl"
+            className="pointer-events-none absolute inset-x-0 -top-8 select-none font-judul text-7xl font-bold text-slate-100 md:text-8xl"
           >
             Terbaik
           </span>
-          <h2 className="relative text-3xl font-bold text-[#0f4c5c] md:text-4xl">Proyek Unggulan Kami</h2>
+          <h2 className="relative font-judul text-3xl font-semibold text-teal md:text-[45px]">Proyek Unggulan Kami</h2>
           <p className="relative mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate-600">
             Berbagai proyek konstruksi baja telah kami kerjakan dengan hasil yang berkualitas, kokoh, dan
             terpercaya untuk berbagai sektor industri.

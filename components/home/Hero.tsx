@@ -10,7 +10,7 @@ export default function Hero({ settings }: { settings: Setting }) {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/50 to-black/40" />
       <div className="mx-auto grid min-h-[470px] max-w-container items-center px-4 py-16 md:grid-cols-2">
         <div className="md:col-start-2">
-          <h1 className="text-3xl font-bold leading-tight text-white md:text-4xl">
+          <h1 className="text-3xl font-semibold leading-tight text-white md:text-4xl">
             Kontraktor Konstruksi Baja Industri &amp; Komersial Terpercaya
           </h1>
           <p className="mt-6 text-base leading-relaxed text-white md:text-[17px]">
