@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- User & Role (meniru WordPress) ----------
+enum Role {
+  ADMINISTRATOR
+  EDITOR
+  PENULIS
+  SUBSCRIBER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(SUBSCRIBER)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  posts        Post[]
+}
+
+// ---------- Pengaturan situs (1 baris, id = 1) ----------
+model Setting {
+  id           Int     @id @default(1)
+  siteName     String  @default("PT Agung Rahayu Indosteel")
+  tagline      String  @default("BUILD STRONG, BUILD AWESOME, BUILD SMART")
+  logoUrl      String?
+  faviconUrl   String?
+  whatsapp     String  @default("6285282031808") // format internasional tanpa +
+  waMsgConsult String  @default("Halo tim KonstruksiBaja.co.id, saya ingin konsultasi mengenai kebutuhan konstruksi baja.")
+  waMsgOrder   String  @default("Halo tim KonstruksiBaja.co.id, saya ingin melakukan pemesanan jasa konstruksi baja. Mohon informasi mengenai proses dan penawarannya.")
+  phone        String? @default("(021) 80470060")
+  email        String? @default("sales@agungrahayu.co.id")
+  address      String? @default("Jl. Cipto Mangunkusumo No.62 Paninggilan, Ciledug Kota Tangerang, Banten - 15153")
+  mapsUrl      String?
+  footerText   String?
+  updatedAt    DateTime @updatedAt
+}
+
+// ---------- Halaman statis: beranda, tentang-kami, kontak-kami, jasa-las-tangerang ----------
+model Page {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  content         Json? // isi section (hero, keunggulan, dll.) dalam bentuk JSON
+  seoTitle        String?
+  seoDescription  String?
+  ogImage         String?
+  updatedAt       DateTime @updatedAt
+}
+
+// ---------- Layanan (menu "Layanan") ----------
+model Service {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  excerpt     String?
+  description String?  @db.Text
+  imageUrl    String?
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  seoTitle    String?
+  seoDescription String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ---------- Project (menu "Project") ----------
+model ProjectCategory {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String // mis. "Gudang Warehouse", "Pintu Besi"
+  sortOrder Int       @default(0)
+  projects  Project[]
+}
+
+model Project {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  title       String
+  description String?         @db.Text
+  imageUrl    String?
+  location    String?
+  year        Int?
+  isFeatured  Boolean         @default(false) // tampil di "Proyek Unggulan" beranda
+  isPublished Boolean         @default(true)
+  categoryId  String
+  category    ProjectCategory @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([categoryId])
+}
+
+// ---------- Client (logo di beranda) ----------
+model Client {
+  id        String  @id @default(cuid())
+  name      String
+  logoUrl   String
+  sortOrder Int     @default(0)
+}
+
+// ---------- Testimoni (section di beranda) ----------
+model Testimonial {
+  id          String  @id @default(cuid())
+  name        String
+  jobTitle    String // mis. "Owner Commercial Building"
+  city        String?
+  photoUrl    String?
+  quote       String  @db.Text
+  sortOrder   Int     @default(0)
+  isPublished Boolean @default(true)
+}
+
+// ---------- Blog ----------
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model PostCategory {
+  id    String @id @default(cuid())
+  slug  String @unique
+  name  String
+  posts Post[]
+}
+
+model Post {
+  id             String       @id @default(cuid())
+  slug           String       @unique
+  title          String
+  excerpt        String?
+  content        String       @db.Text
+  coverUrl       String?
+  status         PostStatus   @default(DRAFT)
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  authorId       String
+  author         User         @relation(fields: [authorId], references: [id])
+  categoryId     String?
+  category       PostCategory? @relation(fields: [categoryId], references: [id])
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([authorId])
+}
