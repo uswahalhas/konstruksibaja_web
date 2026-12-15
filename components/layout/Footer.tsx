@@ -5,7 +5,7 @@ import { waLink } from "@/lib/whatsapp";
 
 export default function Footer({ settings }: { settings: Setting }) {
   return (
-    <footer className="mt-16 bg-brand-dark text-slate-200">
+    <footer className="mt-16 bg-ink text-slate-200">
       <div className="mx-auto grid max-w-container gap-8 px-4 py-12 md:grid-cols-3">
         <div>
           <p className="font-bold text-white">{settings.siteName}</p>
