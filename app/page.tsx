@@ -1,5 +1,6 @@
 import Hero from "@/components/home/Hero";
 import TentangSingkat from "@/components/home/TentangSingkat";
+import ProyekUnggulan from "@/components/home/ProyekUnggulan";
 import { getSettings } from "@/lib/settings";
 
 export default async function HomePage() {
@@ -8,6 +9,7 @@ export default async function HomePage() {
     <>
       <Hero settings={settings} />
       <TentangSingkat />
+      <ProyekUnggulan />
     </>
   );
 }
