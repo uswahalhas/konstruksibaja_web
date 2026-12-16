@@ -22,7 +22,11 @@ export const dynamic = "force-dynamic";
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
   return (
-    <html lang="id" className={`${roboto.className} ${archivo.variable} ${kondensed.variable} ${lato.variable}`}>
+    <html
+      lang="id"
+      className={`scroll-smooth ${roboto.className} ${archivo.variable} ${kondensed.variable} ${lato.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body className="min-h-screen bg-white text-slate-800 antialiased">
         <Header settings={settings} />
         <main>{children}</main>
