@@ -52,15 +52,17 @@ export default function BeritaTerbaru() {
 
         <div className="mt-14 grid items-start gap-6 md:grid-cols-3">
           {BERITA.map((b) => (
-            <article key={b.judul} className="bg-white p-4 shadow-[0_10px_30px_rgba(0,0,0,0.08)]">
+            <article key={b.judul} className="group bg-white p-4 shadow-[0_10px_30px_rgba(0,0,0,0.08)]">
               <Link href={b.href} className="relative block aspect-[3/2]">
-                <Image
-                  src={b.gambar}
-                  alt={b.judul}
-                  fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  className="object-cover"
-                />
+                <div className="absolute inset-0 overflow-hidden">
+                  <Image
+                    src={b.gambar}
+                    alt={b.judul}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:rotate-3 group-hover:scale-110"
+                  />
+                </div>
                 <span className="absolute -left-7 bottom-0 flex h-10 w-[54px] flex-col items-center justify-center bg-gradient-to-br from-[#1de9b6] to-[#1bc5e0] leading-none text-white">
                   <span className="text-lg font-bold">{b.tanggal}</span>
                   <span className="mt-0.5 text-xs">{b.bulan}</span>
@@ -68,16 +70,18 @@ export default function BeritaTerbaru() {
               </Link>
 
               <div className="mt-8 flex items-center gap-8 px-3 text-sm text-link">
-                <span className="flex items-center gap-2">
+                <Link href="/blog/penulis/aisyah" className="flex items-center gap-2 hover:underline">
                   <User size={16} aria-hidden /> {b.penulis}
-                </span>
-                <span className="flex items-center gap-2">
+                </Link>
+                <Link href="/blog/kategori/news" className="flex items-center gap-2 hover:underline">
                   <Folder size={16} aria-hidden /> {b.kategori}
-                </span>
+                </Link>
               </div>
 
               <h3 className="mt-5 px-3 pb-5 font-sistem text-base font-semibold leading-snug text-judulkartu">
-                <Link href={b.href}>{b.judul}</Link>
+                <Link href={b.href} className="hover:text-link">
+                  {b.judul}
+                </Link>
               </h3>
             </article>
           ))}

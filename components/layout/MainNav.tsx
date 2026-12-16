@@ -2,57 +2,85 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { NAV_ITEMS } from "./nav";
+import { useEffect, useState } from "react";
 
-export default function MainNav() {
+const MENU = [
+  { label: "Beranda", href: "/" },
+  { label: "Tentang Kami", href: "/tentang-kami" },
+  { label: "Layanan", href: "/layanan" },
+  { label: "Project", href: "/project" },
+  { label: "Jasa Las Tangerang", href: "/jasa-las-tangerang" },
+  { label: "Blog", href: "/blog" },
+  { label: "Kontak Kami", href: "/kontak-kami" },
+];
+
+function isAktif(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+
+  // Blog aktif di /blog dan detail artikel, tetapi tidak di arsip penulis dan kategori
+  if (href === "/blog") {
+    return (
+      pathname === "/blog" ||
+      (pathname.startsWith("/blog/") &&
+        !pathname.startsWith("/blog/penulis") &&
+        !pathname.startsWith("/blog/kategori"))
+    );
+  }
+
+  return pathname === href || pathname.startsWith(href + "/");
+}
+
+export default function MainNav(_props: Record<string, unknown>) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [buka, setBuka] = useState(false);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
-
-  const linkClass = (href: string) =>
-    `transition-colors hover:text-link ${isActive(href) ? "text-link" : "text-ink"}`;
+  // Tutup menu mobile setiap pindah halaman
+  useEffect(() => {
+    setBuka(false);
+  }, [pathname]);
 
   return (
-    <>
-      <nav className="hidden items-center gap-8 text-[17px] lg:flex" aria-label="Menu utama">
-        {NAV_ITEMS.map((i) => (
-          <Link key={i.href} href={i.href} className={linkClass(i.href)}>
-            {i.label}
-          </Link>
+    <nav aria-label="Menu utama" className="relative">
+      {/* Desktop */}
+      <ul className="hidden items-center gap-8 text-[15px] md:flex">
+        {MENU.map((m) => (
+          <li key={m.href}>
+            <Link
+              href={m.href}
+              className={`transition-colors hover:text-link ${isAktif(pathname, m.href) ? "text-link" : "text-ink"}`}
+            >
+              {m.label}
+            </Link>
+          </li>
         ))}
-      </nav>
+      </ul>
 
+      {/* Mobile */}
       <button
         type="button"
-        className="p-2 text-ink lg:hidden"
-        aria-label={open ? "Tutup menu" : "Buka menu"}
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        aria-label={buka ? "Tutup menu" : "Buka menu"}
+        aria-expanded={buka}
+        onClick={() => setBuka((b) => !b)}
+        className="p-2 text-ink md:hidden"
       >
-        {open ? <X size={28} /> : <Menu size={28} />}
+        {buka ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
       </button>
 
-      {open && (
-        <nav
-          className="absolute inset-x-0 top-full flex flex-col border-t bg-white px-4 py-2 shadow-lg lg:hidden"
-          aria-label="Menu mobile"
-        >
-          {NAV_ITEMS.map((i) => (
-            <Link
-              key={i.href}
-              href={i.href}
-              onClick={() => setOpen(false)}
-              className={`py-3 text-base ${linkClass(i.href)}`}
-            >
-              {i.label}
-            </Link>
+      {buka && (
+        <ul className="absolute right-0 top-full z-50 mt-3 w-64 border border-slate-200 bg-white py-2 shadow-lg md:hidden">
+          {MENU.map((m) => (
+            <li key={m.href}>
+              <Link
+                href={m.href}
+                className={`block px-5 py-3 text-[15px] ${isAktif(pathname, m.href) ? "text-link" : "text-ink"}`}
+              >
+                {m.label}
+              </Link>
+            </li>
           ))}
-        </nav>
+        </ul>
       )}
-    </>
+    </nav>
   );
 }
