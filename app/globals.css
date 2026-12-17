@@ -4,3 +4,6 @@
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+:root { --font-judul: 'Archivo', sans-serif; --font-kondensed: 'Roboto Condensed', sans-serif; --font-lato: 'Lato', sans-serif; }
+html { font-family: 'Roboto', sans-serif; }

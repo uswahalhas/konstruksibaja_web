@@ -1,3 +1,4 @@
+import { FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MessageCircle, Phone } from "lucide-react";
@@ -66,7 +67,7 @@ export default function Footer({ settings }: { settings: Settings }) {
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-tautan hover:underline"
                 >
-                  <MessageCircle size={14} aria-hidden /> {waTampil}
+                  <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 20, height: 20, borderRadius: "50%", background: "#43a047", verticalAlign: "middle" }}><FaWhatsapp size={13} color="#fff" style={{ fill: "#fff" }} /></span> {waTampil}
                 </a>
               </li>
               <li>
