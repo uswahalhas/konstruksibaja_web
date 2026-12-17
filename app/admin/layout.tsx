@@ -11,7 +11,7 @@ const MENU: { label: string; href: string; roles: Role[]; siap: boolean }[] = [
   { label: "Project", href: "/admin/project", roles: ["ADMINISTRATOR", "EDITOR"], siap: false },
   { label: "Blog", href: "/admin/blog", roles: ["ADMINISTRATOR", "EDITOR", "PENULIS"], siap: false },
   { label: "Pengguna", href: "/admin/pengguna", roles: ["ADMINISTRATOR"], siap: true },
-  { label: "Profil Saya", href: "/admin/profil", roles: ["ADMINISTRATOR", "EDITOR", "PENULIS", "SUBSCRIBER"], siap: false },
+  { label: "Profil Saya", href: "/admin/profil", roles: ["ADMINISTRATOR", "EDITOR", "PENULIS", "SUBSCRIBER"], siap: true },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
