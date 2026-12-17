@@ -7,7 +7,7 @@ type Role = "ADMINISTRATOR" | "EDITOR" | "PENULIS" | "SUBSCRIBER";
 const MENU: { label: string; href: string; roles: Role[]; siap: boolean }[] = [
   { label: "Dashboard", href: "/admin", roles: ["ADMINISTRATOR", "EDITOR", "PENULIS", "SUBSCRIBER"], siap: true },
   { label: "Pengaturan Situs", href: "/admin/pengaturan", roles: ["ADMINISTRATOR", "EDITOR"], siap: true },
-  { label: "Layanan", href: "/admin/layanan", roles: ["ADMINISTRATOR", "EDITOR"], siap: false },
+  { label: "Layanan", href: "/admin/layanan", roles: ["ADMINISTRATOR", "EDITOR"], siap: true },
   { label: "Project", href: "/admin/project", roles: ["ADMINISTRATOR", "EDITOR"], siap: false },
   { label: "Blog", href: "/admin/blog", roles: ["ADMINISTRATOR", "EDITOR", "PENULIS"], siap: true },
   { label: "Pengguna", href: "/admin/pengguna", roles: ["ADMINISTRATOR"], siap: true },
