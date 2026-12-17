@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import TombolHapus from "@/components/admin/TombolHapus";
 
 export const metadata = { title: "Kelola Pengguna" };
 
@@ -57,6 +58,18 @@ async function ubahStatus(formData: FormData) {
   redirect("/admin/pengguna?ok=status");
 }
 
+async function hapus(formData: FormData) {
+  "use server";
+  const saya = await wajibAdmin();
+  const id = String(formData.get("id"));
+  if (id === saya) redirect("/admin/pengguna?error=diri");
+  const jumlah = await prisma.post.count({ where: { authorId: id } });
+  if (jumlah > 0) redirect("/admin/pengguna?error=artikel");
+  await prisma.user.delete({ where: { id } });
+  revalidatePath("/admin/pengguna");
+  redirect("/admin/pengguna?ok=hapus");
+}
+
 export default async function PenggunaPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
   const saya = await wajibAdmin();
   const { ok, error } = await searchParams;
@@ -66,7 +79,8 @@ export default async function PenggunaPage({ searchParams }: { searchParams: Pro
     data: "Data tidak lengkap atau tidak valid.",
     password: "Password minimal 8 karakter.",
     email: "Email sudah terdaftar.",
-    diri: "Anda tidak bisa mengubah role atau status akun Anda sendiri.",
+    diri: "Anda tidak bisa mengubah, menonaktifkan, atau menghapus akun Anda sendiri.",
+    artikel: "Akun ini sudah punya artikel, jadi tidak bisa dihapus. Gunakan Nonaktifkan.",
   };
 
   const box: React.CSSProperties = { padding: "10px 12px", border: "1px solid #cbd5e1", borderRadius: 8, fontSize: 14, background: "#fff" };
@@ -117,13 +131,13 @@ export default async function PenggunaPage({ searchParams }: { searchParams: Pro
                 </td>
                 <td style={{ padding: 8 }}>
                   {u.id === saya ? "Aktif" : (
-                    <form action={ubahStatus}>
+                    <div style={{ display: "flex", gap: 6 }}><form action={ubahStatus}>
                       <input type="hidden" name="id" value={u.id} />
                       <input type="hidden" name="aktif" value={u.isActive ? "0" : "1"} />
                       <button type="submit" style={{ ...tombol, background: u.isActive ? "#c62828" : "#2e7d32" }}>
                         {u.isActive ? "Nonaktifkan" : "Aktifkan"}
                       </button>
-                    </form>
+                    </form><form action={hapus}><input type="hidden" name="id" value={u.id} /><TombolHapus nama={u.name} /></form></div>
                   )}
                 </td>
               </tr>
