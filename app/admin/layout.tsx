@@ -10,7 +10,7 @@ const MENU: { label: string; href: string; roles: Role[]; siap: boolean }[] = [
   { label: "Layanan", href: "/admin/layanan", roles: ["ADMINISTRATOR", "EDITOR"], siap: false },
   { label: "Project", href: "/admin/project", roles: ["ADMINISTRATOR", "EDITOR"], siap: false },
   { label: "Blog", href: "/admin/blog", roles: ["ADMINISTRATOR", "EDITOR", "PENULIS"], siap: false },
-  { label: "Pengguna", href: "/admin/pengguna", roles: ["ADMINISTRATOR"], siap: false },
+  { label: "Pengguna", href: "/admin/pengguna", roles: ["ADMINISTRATOR"], siap: true },
   { label: "Profil Saya", href: "/admin/profil", roles: ["ADMINISTRATOR", "EDITOR", "PENULIS", "SUBSCRIBER"], siap: false },
 ];
 
