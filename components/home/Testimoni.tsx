@@ -4,31 +4,12 @@ import Image from "next/image";
 import { Quote } from "lucide-react";
 import { useEffect, useState } from "react";
 
-// Nanti data ini diambil dari tabel Testimonial di database
-const TESTIMONI = [
-  {
-    nama: "Rina Maharani",
-    jabatan: "Owner Commercial Building – Bandung",
-    avatar: "/images/avatar-rina.png",
-    isi: "Pengerjaan konstruksi bajanya rapi dan tepat waktu. Hasil akhirnya modern dan sangat kokoh.",
-  },
-  {
-    nama: "Budi Santoso",
-    jabatan: "Project Manager Industri – Jakarta",
-    avatar: "/images/avatar-budi.png",
-    isi: "Tim PT. Agung Rahayu Indosteel sangat berpengalaman. Proses fabrikasi sampai pemasangan berjalan lancar.",
-  },
-  {
-    nama: "Dewi Lestari",
-    jabatan: "Owner Gudang & Workshop – Surabaya",
-    avatar: "/images/avatar-dewi.png",
-    isi: "Struktur baja gudang kami selesai sesuai jadwal dan hasilnya sangat kuat. Komunikasinya juga jelas dari awal.",
-  },
-];
+export type ItemTestimoni = { nama: string; jabatan: string; avatar: string; isi: string };
 
 const INTERVAL_MS = 5000;
 
-export default function Testimoni() {
+export default function Testimoni({ data }: { data: ItemTestimoni[] }) {
+  const TESTIMONI = data;
   const [perView, setPerView] = useState(1);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -42,7 +23,7 @@ export default function Testimoni() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const maxIndex = TESTIMONI.length - perView;
+  const maxIndex = Math.max(0, TESTIMONI.length - perView);
 
   useEffect(() => {
     if (index > maxIndex) setIndex(0);

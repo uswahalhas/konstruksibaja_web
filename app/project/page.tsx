@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Testimoni from "@/components/home/Testimoni";
+import Testimoni from "@/components/home/TestimoniSection";
 import { getSettings } from "@/lib/settings";
 import { waLink } from "@/lib/whatsapp";
 import { prisma } from "@/lib/prisma";
