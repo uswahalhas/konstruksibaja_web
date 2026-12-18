@@ -4,13 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BlogSidebar from "@/components/blog/BlogSidebar";
 import IsiArtikel from "@/components/blog/IsiArtikel";
-import { artikelTetangga, cariArtikel, formatTanggal } from "@/lib/blog";
+import { formatTanggal } from "@/lib/blog";
+import { artikelTetangga, cariArtikel } from "@/lib/blog-db";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const a = cariArtikel(slug);
+  const a = await cariArtikel(slug);
   if (!a) return {};
   return {
     title: a.judul,
@@ -25,10 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArtikelPage({ params }: Props) {
   const { slug } = await params;
-  const a = cariArtikel(slug);
+  const a = await cariArtikel(slug);
   if (!a) notFound();
 
-  const { sebelumnya, berikutnya } = artikelTetangga(slug);
+  const { sebelumnya, berikutnya } = await artikelTetangga(slug);
 
   return (
     <div className="bg-[#f0f5fa] py-10">
