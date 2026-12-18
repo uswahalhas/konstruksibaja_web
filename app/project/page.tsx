@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Testimoni from "@/components/home/Testimoni";
 import { getSettings } from "@/lib/settings";
 import { waLink } from "@/lib/whatsapp";
+import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Project" };
 
@@ -34,6 +35,7 @@ const tombol = "rounded-full border border-white px-10 py-3 text-sm font-semibol
 export default async function ProjectPage() {
   const settings = await getSettings();
   const wa = waLink(settings.whatsapp, settings.waMsgConsult);
+  const daftarProyek = await prisma.project.findMany({ where: { isPublished: true }, orderBy: [{ createdAt: "asc" }] });
 
   return (
     <>
@@ -80,8 +82,8 @@ export default async function ProjectPage() {
         </ul>
       </section>
 
-      {PROYEK.map(([judul, kode, cadangan, isi], i) => (
-        <section key={kode} className={`px-4 py-4 ${i % 2 === 0 ? "bg-slate-100" : "bg-white"}`}>
+      {daftarProyek.map((p, i) => { const judul = p.title; const isi = p.description ?? ""; const kode = (p.imageUrl ?? "").replace(/^\/images\/projek\//, "").replace(/-\d+\.\w+$/, ""); const cadangan = "Konstruksi-Baja-Pabrik"; return (
+        <section key={p.id} className={`px-4 py-4 ${i % 2 === 0 ? "bg-slate-100" : "bg-white"}`}>
           <div className="mx-auto max-w-4xl">
             <div className="grid gap-4 sm:grid-cols-3">
               {[1, 2, 3].map((n) => (
@@ -93,7 +95,7 @@ export default async function ProjectPage() {
             <p className="mb-4 mt-4 font-serif text-sm text-slate-500">{isi}</p>
           </div>
         </section>
-      ))}
+      ); })}
 
       <Testimoni />
 
