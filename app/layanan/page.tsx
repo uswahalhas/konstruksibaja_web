@@ -3,6 +3,7 @@ import Link from "next/link";
 import Testimoni from "@/components/layanan/Testimoni";
 import { getSettings } from "@/lib/settings";
 import { waLink } from "@/lib/whatsapp";
+import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Layanan" };
 
@@ -60,6 +61,7 @@ export default async function LayananPage() {
   const settings = await getSettings();
   const wa = (pesan: string) => waLink(settings.whatsapp, pesan);
   const umum = wa(settings.waMsgConsult);
+  const daftarLayanan = await prisma.service.findMany({ where: { isPublished: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] });
 
   return (
     <>
@@ -79,14 +81,14 @@ export default async function LayananPage() {
       <section id="daftar" className="scroll-mt-24 bg-blue-50 px-4 py-12">
         <h2 className="mx-auto w-fit border-b-2 border-amber-500 px-4 pb-3 text-2xl font-semibold">Layanan Kami</h2>
         <ul className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-4">
-          {LAYANAN.map(([judul, gambar, cadangan, isi]) => (
-            <li key={judul} className="flex w-44 flex-col border border-slate-300 bg-white p-2 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
-              <div className="h-24 rounded bg-slate-200 bg-cover bg-center" style={latar(gambar, cadangan)} />
+          {daftarLayanan.map((s) => { const judul = s.name; const isi = s.excerpt ?? ""; const kode = (s.imageUrl ?? "").replace(/^\/images\/layanan\//, "").replace(/\.\w+$/, ""); return (
+            <li key={s.id} className="flex w-44 flex-col border border-slate-300 bg-white p-2 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+              <div className="h-24 rounded bg-slate-200 bg-cover bg-center" style={s.imageUrl && !s.imageUrl.startsWith("/images/layanan/") ? { backgroundImage: `url(${s.imageUrl})` } : latar(kode || "gudang", "proyek-4")} />
               <h3 className="mt-3 text-sm font-semibold text-slate-700">{judul}</h3>
               <p className="mt-2 text-[11px] leading-relaxed text-slate-500">{isi}</p>
               <a href={wa(`Halo, saya ingin konsultasi mengenai ${judul}.`)} target="_blank" rel="noopener noreferrer" className="mt-auto pt-4 text-center text-xs font-semibold text-green-600">Selengkapnya &rarr;</a>
             </li>
-          ))}
+          ); })}
         </ul>
       </section>
 
