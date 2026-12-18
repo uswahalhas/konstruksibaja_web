@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { daftarArsip, daftarKategori, semuaArtikel } from "@/lib/blog";
+import { daftarArsip, daftarKategori, semuaArtikel } from "@/lib/blog-db";
 
 function Widget({ judul, children }: { judul: string; children: React.ReactNode }) {
   return (
@@ -12,8 +12,10 @@ function Widget({ judul, children }: { judul: string; children: React.ReactNode 
 
 const linkClass = "text-[#046bd2] hover:underline";
 
-export default function BlogSidebar() {
-  const terbaru = semuaArtikel().slice(0, 5);
+export default async function BlogSidebar() {
+  const terbaru = (await semuaArtikel()).slice(0, 5);
+  const arsip = await daftarArsip();
+  const kategori = await daftarKategori();
 
   return (
     <aside className="space-y-8 font-sistem">
@@ -54,7 +56,7 @@ export default function BlogSidebar() {
 
       <Widget judul="Arsip">
         <ul className="space-y-2">
-          {daftarArsip().map((x) => (
+          {arsip.map((x) => (
             <li key={x.kunci}>
               <Link href={`/blog?bulan=${x.kunci}`} className={linkClass}>
                 {x.label}
@@ -66,7 +68,7 @@ export default function BlogSidebar() {
 
       <Widget judul="Kategori">
         <ul className="space-y-2">
-          {daftarKategori().map((k) => (
+          {kategori.map((k) => (
             <li key={k}>
               <Link href={`/blog?kategori=${encodeURIComponent(k)}`} className={linkClass}>
                 {k}

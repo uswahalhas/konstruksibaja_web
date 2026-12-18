@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BlogSidebar from "@/components/blog/BlogSidebar";
-import { badgeTanggal, labelBulan, semuaArtikel } from "@/lib/blog";
+import { badgeTanggal, labelBulan } from "@/lib/blog";
+import { semuaArtikel } from "@/lib/blog-db";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -14,7 +15,7 @@ type Props = { searchParams: Promise<{ s?: string; bulan?: string; kategori?: st
 export default async function BlogPage({ searchParams }: Props) {
   const { s, bulan, kategori } = await searchParams;
 
-  let daftar = semuaArtikel();
+  let daftar = await semuaArtikel();
   let judul = "Blog";
 
   if (bulan) {
