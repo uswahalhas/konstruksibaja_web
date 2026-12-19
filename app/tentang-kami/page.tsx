@@ -10,7 +10,7 @@ import { waLink } from "@/lib/whatsapp";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: "800" });
 
-export const metadata: Metadata = { title: "Tentang Kami" };
+export const metadata: Metadata = { title: "Tentang Kami", description: "Profil PT Agung Rahayu Indosteel, kontraktor konstruksi baja industri dan komersial di Tangerang: perjalanan, keunggulan, dan komitmen kualitas kami." };
 
 const NILAI = [
   { icon: Building2, judul: "Material Baja Berkualitas", isi: "Menggunakan material baja bersertifikat SNI dan standar internasional." },

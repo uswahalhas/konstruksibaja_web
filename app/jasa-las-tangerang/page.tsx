@@ -6,7 +6,7 @@ import Slider from "@/components/las/Slider";
 import { getSettings } from "@/lib/settings";
 import { waLink } from "@/lib/whatsapp";
 
-export const metadata: Metadata = { title: "Jasa Las Tangerang" };
+export const metadata: Metadata = { title: "Jasa Las Tangerang", description: "Jasa las dan fabrikasi baja di Tangerang oleh PT Agung Rahayu Indosteel: pagar, kanopi, railing, dan struktur baja dengan hasil rapi dan tepat waktu." };
 
 const L = "/images/layanan/";
 const P = "/images/projek/";

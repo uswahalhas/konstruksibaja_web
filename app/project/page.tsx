@@ -4,7 +4,7 @@ import { getSettings } from "@/lib/settings";
 import { waLink } from "@/lib/whatsapp";
 import { prisma } from "@/lib/prisma";
 
-export const metadata: Metadata = { title: "Project" };
+export const metadata: Metadata = { title: "Project", description: "Daftar proyek konstruksi baja PT Agung Rahayu Indosteel: gudang, lapangan olahraga, resort, hingga fasad bangunan komersial." };
 
 const KARTU = [
   ["✪", "Pengalaman Terpercaya", "Lebih dari 30 tahun pengalaman dalam fabrikasi dan konstruksi baja untuk berbagai proyek industri dan komersial."],
