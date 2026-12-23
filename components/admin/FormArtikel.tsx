@@ -21,6 +21,29 @@ export default function FormArtikel({ post, kategori }: { post?: Post; kategori:
   const [seoTitle, setSeoTitle] = useState(post?.seoTitle ?? "");
   const [seoDesc, setSeoDesc] = useState(post?.seoDescription ?? "");
   const [excerpt, setExcerpt] = useState(post?.excerpt ?? "");
+  const [cover, setCover] = useState(post?.coverUrl ?? "");
+  const [mengunggah, setMengunggah] = useState(false);
+  const [pesanUnggah, setPesanUnggah] = useState("");
+
+  async function unggah(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setMengunggah(true);
+    setPesanUnggah("");
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok || !data.url) setPesanUnggah(data.error ?? "Gagal mengunggah.");
+      else setCover(data.url);
+    } catch {
+      setPesanUnggah("Gagal mengunggah. Coba lagi.");
+    } finally {
+      setMengunggah(false);
+      e.target.value = "";
+    }
+  }
 
   const box: React.CSSProperties = { padding: "10px 12px", border: "1px solid #cbd5e1", borderRadius: 8, fontSize: 14, background: "#fff", width: "100%", boxSizing: "border-box", fontFamily: "inherit" };
   const label: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: "#334155", display: "grid", gap: 6 };
@@ -88,10 +111,35 @@ export default function FormArtikel({ post, kategori }: { post?: Post; kategori:
         <span style={hitung(excerpt.length, 320)}>{excerpt.length}/320</span>
       </label>
 
-      <label style={label}>
-        Gambar sampul (alamat gambar, mis. /images/berita-1.jpg)
-        <input name="coverUrl" defaultValue={post?.coverUrl ?? ""} style={box} />
-      </label>
+      <div style={label}>
+        Gambar sampul
+        <input
+          name="coverUrl"
+          value={cover}
+          onChange={(e) => setCover(e.target.value)}
+          placeholder="https://... atau klik Unggah dari komputer"
+          style={box}
+        />
+        <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+          <label
+            style={{ background: "#1e293b", color: "#fff", borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 600, cursor: mengunggah ? "wait" : "pointer" }}
+          >
+            {mengunggah ? "Mengunggah..." : "Unggah dari komputer"}
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={unggah} disabled={mengunggah} style={{ display: "none" }} />
+          </label>
+          {cover && (
+            <button type="button" onClick={() => setCover("")} style={{ background: "none", border: 0, color: "#c62828", fontSize: 13, cursor: "pointer" }}>
+              Hapus gambar
+            </button>
+          )}
+          <span style={{ fontWeight: 400, color: "#64748b", fontSize: 12 }}>JPG, PNG, WebP. Maks. 2 MB.</span>
+        </div>
+        {pesanUnggah && <span style={{ fontWeight: 400, color: "#c62828", fontSize: 13 }}>{pesanUnggah}</span>}
+        {cover && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={cover} alt="Pratinjau sampul" style={{ maxWidth: 320, width: "100%", borderRadius: 8, border: "1px solid #e2e8f0" }} />
+        )}
+      </div>
 
       <fieldset style={{ border: "1px solid #e5e7ef", borderRadius: 10, padding: 16, display: "grid", gap: 14 }}>
         <legend style={{ fontSize: 13, fontWeight: 700, color: "#1e293b", padding: "0 6px" }}>SEO</legend>
@@ -136,7 +184,7 @@ export default function FormArtikel({ post, kategori }: { post?: Post; kategori:
       </div>
 
       <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-        <button type="submit" style={{ background: "#1e293b", color: "#fff", border: 0, borderRadius: 8, padding: "10px 18px", fontWeight: 600, cursor: "pointer", fontSize: 14 }}>
+        <button type="submit" disabled={mengunggah} style={{ background: "#1e293b", color: "#fff", border: 0, borderRadius: 8, padding: "10px 18px", fontWeight: 600, cursor: "pointer", fontSize: 14 }}>
           Simpan
         </button>
         <Link href="/admin/blog" style={{ fontSize: 14, color: "#475569" }}>Batal</Link>
