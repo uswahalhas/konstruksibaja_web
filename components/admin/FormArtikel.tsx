@@ -1,10 +1,36 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import type { Post, PostCategory } from "@prisma/client";
 import { simpanArtikel } from "@/app/admin/blog/actions";
 
+function slugifyLokal(s: string) {
+  return s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export default function FormArtikel({ post, kategori }: { post?: Post; kategori: PostCategory[] }) {
+  const [title, setTitle] = useState(post?.title ?? "");
+  const [slug, setSlug] = useState(post?.slug ?? "");
+  const [slugManual, setSlugManual] = useState(!!post);
+  const [seoTitle, setSeoTitle] = useState(post?.seoTitle ?? "");
+  const [seoDesc, setSeoDesc] = useState(post?.seoDescription ?? "");
+  const [excerpt, setExcerpt] = useState(post?.excerpt ?? "");
+
   const box: React.CSSProperties = { padding: "10px 12px", border: "1px solid #cbd5e1", borderRadius: 8, fontSize: 14, background: "#fff", width: "100%", boxSizing: "border-box", fontFamily: "inherit" };
   const label: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: "#334155", display: "grid", gap: 6 };
+  const hitung = (n: number, maks: number): React.CSSProperties => ({
+    fontWeight: 400, fontSize: 12, textAlign: "right", color: n > maks ? "#c62828" : "#64748b",
+  });
+
+  const slugTampil = slug || slugifyLokal(title) || "slug-artikel";
+  const judulPratinjau = seoTitle || title || "Judul artikel";
+  const deskPratinjau = seoDesc || excerpt || "Deskripsi artikel akan tampil di sini.";
 
   return (
     <form action={simpanArtikel} style={{ display: "grid", gap: 14, background: "#fff", border: "1px solid #e5e7ef", borderRadius: 12, padding: 20 }}>
@@ -12,7 +38,40 @@ export default function FormArtikel({ post, kategori }: { post?: Post; kategori:
 
       <label style={label}>
         Judul
-        <input name="title" defaultValue={post?.title ?? ""} required style={box} />
+        <input
+          name="title"
+          value={title}
+          maxLength={200}
+          required
+          style={box}
+          onChange={(e) => {
+            setTitle(e.target.value);
+            if (!slugManual) setSlug(slugifyLokal(e.target.value));
+          }}
+        />
+        <span style={hitung(title.length, 200)}>{title.length}/200</span>
+      </label>
+
+      <label style={label}>
+        Slug (alamat artikel)
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span style={{ fontSize: 13, color: "#64748b", whiteSpace: "nowrap" }}>/blog/</span>
+          <input
+            name="slug"
+            value={slug}
+            style={box}
+            placeholder="slug-artikel"
+            onChange={(e) => {
+              setSlugManual(true);
+              setSlug(slugifyLokal(e.target.value));
+            }}
+          />
+        </div>
+        {post && (
+          <span style={{ fontWeight: 400, color: "#b45309", fontSize: 12 }}>
+            Mengubah slug artikel yang sudah terbit akan mengubah alamatnya, tautan lama tidak akan berfungsi.
+          </span>
+        )}
       </label>
 
       <label style={label}>
@@ -25,13 +84,37 @@ export default function FormArtikel({ post, kategori }: { post?: Post; kategori:
 
       <label style={label}>
         Ringkasan (opsional, otomatis dari isi bila kosong)
-        <textarea name="excerpt" defaultValue={post?.excerpt ?? ""} rows={3} style={box} />
+        <textarea name="excerpt" value={excerpt} onChange={(e) => setExcerpt(e.target.value)} rows={3} maxLength={320} style={box} />
+        <span style={hitung(excerpt.length, 320)}>{excerpt.length}/320</span>
       </label>
 
       <label style={label}>
         Gambar sampul (alamat gambar, mis. /images/berita-1.jpg)
         <input name="coverUrl" defaultValue={post?.coverUrl ?? ""} style={box} />
       </label>
+
+      <fieldset style={{ border: "1px solid #e5e7ef", borderRadius: 10, padding: 16, display: "grid", gap: 14 }}>
+        <legend style={{ fontSize: 13, fontWeight: 700, color: "#1e293b", padding: "0 6px" }}>SEO</legend>
+
+        <label style={label}>
+          Judul SEO (saran maks. 60 karakter, kosong = pakai judul)
+          <input name="seoTitle" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} style={box} />
+          <span style={hitung(seoTitle.length, 60)}>{seoTitle.length}/60</span>
+        </label>
+
+        <label style={label}>
+          Deskripsi SEO (saran maks. 160 karakter, kosong = pakai ringkasan)
+          <textarea name="seoDescription" value={seoDesc} onChange={(e) => setSeoDesc(e.target.value)} rows={3} style={box} />
+          <span style={hitung(seoDesc.length, 160)}>{seoDesc.length}/160</span>
+        </label>
+
+        <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 8, padding: 14 }}>
+          <div style={{ fontSize: 12, color: "#64748b", marginBottom: 6 }}>Pratinjau di hasil pencarian Google</div>
+          <div style={{ fontSize: 12, color: "#475569" }}>konstruksibaja.co.id › blog › {slugTampil}</div>
+          <div style={{ fontSize: 18, color: "#1a0dab", lineHeight: 1.3 }}>{judulPratinjau.slice(0, 70)}</div>
+          <div style={{ fontSize: 13, color: "#475569", lineHeight: 1.4 }}>{deskPratinjau.slice(0, 170)}</div>
+        </div>
+      </fieldset>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 14 }}>
         <label style={label}>

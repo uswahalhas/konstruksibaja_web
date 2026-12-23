@@ -6,6 +6,7 @@ import BlogSidebar from "@/components/blog/BlogSidebar";
 import IsiArtikel from "@/components/blog/IsiArtikel";
 import { formatTanggal } from "@/lib/blog";
 import { artikelTetangga, cariArtikel } from "@/lib/blog-db";
+import { prisma } from "@/lib/prisma";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,12 +14,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = await cariArtikel(slug);
   if (!a) return {};
+  const seo = await prisma.post.findUnique({
+    where: { slug },
+    select: { seoTitle: true, seoDescription: true },
+  });
+  const judul = seo?.seoTitle || a.judul;
+  const deskripsi = seo?.seoDescription || a.ringkasan;
   return {
-    title: a.judul,
-    description: a.ringkasan,
+    title: judul,
+    description: deskripsi,
     openGraph: {
-      title: a.judul,
-      description: a.ringkasan,
+      title: judul,
+      description: deskripsi,
       images: a.gambarUtama ? [a.gambarUtama] : [],
     },
   };
